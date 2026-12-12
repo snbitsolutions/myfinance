@@ -1319,8 +1319,11 @@ final loansProvider = FutureProvider<List<Map<String, dynamic>>>((ref) async {
               .trim();
           final hasBalance =
               loan['outstanding_balance'] != null || loan['balance'] != null;
+          final normalizedLoan = loanId == null || loanId.isEmpty
+              ? loan
+              : {...loan, 'loan_id': loanId};
           if (loanId == null || loanId.isEmpty || hasBalance) {
-            return loan;
+            return normalizedLoan;
           }
 
           try {
@@ -1329,7 +1332,7 @@ final loansProvider = FutureProvider<List<Map<String, dynamic>>>((ref) async {
               loanId: loanId,
             );
             return {
-              ...loan,
+              ...normalizedLoan,
               'outstanding_balance': balanceResponse['balance'],
               'balance_source': 'getLoanBalance',
             };
@@ -1338,7 +1341,7 @@ final loansProvider = FutureProvider<List<Map<String, dynamic>>>((ref) async {
               'Exact loan balance unavailable for loan $loanId; keeping the list balance.',
               error,
             );
-            return loan;
+            return normalizedLoan;
           }
         }),
       );

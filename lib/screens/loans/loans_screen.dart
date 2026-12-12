@@ -657,7 +657,7 @@ class _LoansHubViewState extends State<_LoansHubView> {
               ),
             ),
             TextButton(
-              onPressed: () {},
+              onPressed: null,
               child: Row(
                 children: [
                   Text(
@@ -734,7 +734,7 @@ class _LoansHubViewState extends State<_LoansHubView> {
                 ),
               ),
               TextButton(
-                onPressed: () {},
+                onPressed: () => _openQuickAction(context, 1, widget.apiLoans),
                 child: Row(
                   children: [
                     Text(

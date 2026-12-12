@@ -614,6 +614,10 @@ class AppRouter {
             return RepaymentScreen(loanId: loanId);
           },
         ),
+        GoRoute(
+          path: '/loan-payment-history/:loanId',
+          redirect: (context, state) => '/activity',
+        ),
         // Withdrawal flow routes
         GoRoute(
           path: '/withdrawal',
