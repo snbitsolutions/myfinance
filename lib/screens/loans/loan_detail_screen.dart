@@ -29,7 +29,17 @@ class _LoanDetailScreenState extends ConsumerState<LoanDetailScreen> {
     final loans =
         ref.read(loansProvider).valueOrNull ?? const <Map<String, dynamic>>[];
     final loanData = loans.firstWhere(
-      (loan) => loan['loan_id']?.toString() == widget.loanId,
+      (loan) =>
+          [
+            loan['loan_id'],
+            loan['loanId'],
+            loan['id'],
+            loan['product_id'],
+            loan['productId'],
+          ].any(
+            (candidate) =>
+                candidate?.toString().trim() == widget.loanId?.trim(),
+          ),
       orElse: () => const <String, dynamic>{},
     );
     if (widget.loanId == null || widget.loanId!.trim().isEmpty) return;
@@ -69,7 +79,15 @@ class _LoanDetailScreenState extends ConsumerState<LoanDetailScreen> {
     final loans = loansAsync.valueOrNull ?? const <Map<String, dynamic>>[];
     Map<String, dynamic>? loanData;
     for (final loan in loans) {
-      if (loan['loan_id']?.toString() == widget.loanId) {
+      if ([
+        loan['loan_id'],
+        loan['loanId'],
+        loan['id'],
+        loan['product_id'],
+        loan['productId'],
+      ].any(
+        (candidate) => candidate?.toString().trim() == widget.loanId?.trim(),
+      )) {
         loanData = loan;
         break;
       }
@@ -134,11 +152,6 @@ class _LoanDetailScreenState extends ConsumerState<LoanDetailScreen> {
               ),
             ),
           ],
-        ),
-        IconButton(
-          icon: const Icon(Icons.more_vert_rounded),
-          tooltip: 'Menu',
-          onPressed: () {},
         ),
       ],
       child: SingleChildScrollView(
@@ -373,61 +386,15 @@ class _ActionButtons extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final actions = [
-      ('Make Repayment', Icons.wallet_outlined),
-      ('Repayment Schedule', Icons.calendar_today_outlined),
-      ('Loan Statement', Icons.description_outlined),
-      ('Download Agreement', Icons.download_outlined),
-    ];
-
-    return Column(
-      children: [
-        Row(
-          children: [
-            Expanded(
-              child: _ActionButton(
-                icon: actions[0].$2,
-                label: actions[0].$1,
-                theme: theme,
-                onTap: () => context.go(
-                  '/repayment?loanId=${Uri.encodeComponent(loanId)}',
-                ),
-              ),
-            ),
-            const SizedBox(width: 12),
-            Expanded(
-              child: _ActionButton(
-                icon: actions[1].$2,
-                label: actions[1].$1,
-                theme: theme,
-                onTap: () {},
-              ),
-            ),
-          ],
-        ),
-        const SizedBox(height: 12),
-        Row(
-          children: [
-            Expanded(
-              child: _ActionButton(
-                icon: actions[2].$2,
-                label: actions[2].$1,
-                theme: theme,
-                onTap: () {},
-              ),
-            ),
-            const SizedBox(width: 12),
-            Expanded(
-              child: _ActionButton(
-                icon: actions[3].$2,
-                label: actions[3].$1,
-                theme: theme,
-                onTap: () {},
-              ),
-            ),
-          ],
-        ),
-      ],
+    return SizedBox(
+      width: double.infinity,
+      child: _ActionButton(
+        icon: Icons.wallet_outlined,
+        label: 'Make Repayment',
+        theme: theme,
+        onTap: () =>
+            context.go('/repayment?loanId=${Uri.encodeComponent(loanId)}'),
+      ),
     );
   }
 }
